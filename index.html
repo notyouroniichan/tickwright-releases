@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickwright — download</title>
+<meta name="description" content="Tickwright: build trading strategies, backtest them and paper trade on live prices. Free download for Windows, macOS and Linux.">
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #16181d; --muted: #5d6472; --line: #e3e6ec;
+    --accent: #1f6feb; --accent-text: #ffffff; --good: #1a7f37; --code: #eef1f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #171a21; --text: #e6e8ec; --muted: #9aa3b2; --line: #2a2f3a;
+      --accent: #4c8dff; --accent-text: #0b0d11; --good: #3fb950; --code: #222733;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 640px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-text);
+    text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 10px; font-size: 17px; }
+  .primary:hover { filter: brightness(1.08); }
+  .others { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 14px; }
+  .others a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .grid .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .grid .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); margin-right: 12px; white-space: nowrap; }
+  .tag { font-weight: 600; }
+  .latest { color: var(--good); font-size: 12px; margin-left: 6px; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  .steps li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  .err { color: #cf222e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tick<span>wright</span></h1>
+  <p class="lead">Build trading strategies from indicators, backtest them on years of data, and paper trade them on live
+    prices: Indian markets (NSE via Kotak Neo) and crypto perpetuals (Binance, Hyperliquid, Lighter). Runs on your own computer.
+    Paper trading only: no orders are ever sent to an exchange.</p>
+
+  <section class="card" id="download">
+    <div id="primary">Loading the latest version…</div>
+    <div class="others" id="others"></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <h2>Get started</h2>
+  <div class="grid">
+    <div class="card"><h3>Windows</h3><p>Unzip, then double-click <code>Tickwright.exe</code>. If Windows warns you, choose
+      <b>More info → Run anyway</b>.</p></div>
+    <div class="card"><h3>macOS</h3><p>Unzip and move <code>Tickwright.app</code> to Applications. The first time, open it from
+      <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</p></div>
+    <div class="card"><h3>Linux</h3><p>Extract, then run <code>./tickwright</code>. Works on most distributions from 2022 on
+      (x86-64).</p></div>
+  </div>
+  <ol class="steps">
+    <li>Tickwright opens in your browser at <code>http://127.0.0.1:47800</code>. Use <b>Quit</b> in its top bar to stop it.</li>
+    <li>Crypto works straight away. For Indian markets, add your own Kotak Neo details as described in the included
+      <code>README.txt</code>.</li>
+    <li>Your strategies and sessions stay on your computer.</li>
+  </ol>
+
+  <h2>All versions</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Version</th><th>Released</th><th>Downloads</th></tr></thead>
+      <tbody id="versions"><tr><td colspan="3">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>Each version lists SHA-256 checksums in <code>SHA256SUMS.txt</code>. Not financial advice.</footer>
+</main>
+
+<script>
+(() => {
+  const REPO = 'notyouroniichan/tickwright-releases';
+  const RELEASES = `https://github.com/${REPO}/releases`;
+  const SYSTEMS = [
+    { key: 'windows', label: 'Windows', match: '-windows-', note: 'Windows 10 or 11, 64-bit' },
+    { key: 'macos', label: 'macOS', match: '-macos-', note: 'macOS 11 or later, Apple Silicon and Intel' },
+    { key: 'linux', label: 'Linux', match: '-linux-', note: 'x86-64' },
+  ];
+
+  const detect = () => {
+    const p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
+    if (p.includes('win')) return 'windows';
+    if (p.includes('mac') || p.includes('iphone') || p.includes('ipad')) return 'macos';
+    if (p.includes('linux') || p.includes('x11')) return 'linux';
+    return 'windows';
+  };
+
+  const el = (tag, props = {}, text) => {
+    const e = Object.assign(document.createElement(tag), props);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  const size = (b) => (b / 1048576).toFixed(1) + ' MB';
+  const day = (iso) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  const assetFor = (release, sys) => release.assets.find((a) => a.name.includes(sys.match));
+
+  const fail = (why) => {
+    const box = document.getElementById('primary');
+    box.replaceChildren(el('span', { className: 'err' }, why + ' '), el('a', { href: RELEASES }, 'See all downloads on GitHub'));
+    document.getElementById('versions').replaceChildren();
+  };
+
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub answered ${r.status}`))))
+    .then((all) => {
+      const releases = all.filter((r) => !r.draft && !r.prerelease);
+      if (!releases.length) return fail('No versions have been published yet.');
+      const latest = releases[0];
+      const mine = SYSTEMS.find((s) => s.key === detect());
+
+      const primary = document.getElementById('primary');
+      const a = assetFor(latest, mine);
+      if (a) {
+        primary.replaceChildren(el('a', { className: 'primary', href: a.browser_download_url },
+          `⬇ Download for ${mine.label}`));
+      } else {
+        primary.replaceChildren(el('a', { className: 'primary', href: latest.html_url }, '⬇ Download'));
+      }
+      const others = document.getElementById('others');
+      others.append(el('span', {}, 'Other systems:'));
+      for (const s of SYSTEMS) {
+        const x = assetFor(latest, s);
+        if (x && s !== mine) others.append(el('a', { href: x.browser_download_url, title: s.note }, `${s.label} (${size(x.size)})`));
+      }
+      document.getElementById('meta').textContent =
+        `Version ${latest.tag_name} · released ${day(latest.published_at)}` + (a ? ` · ${mine.note} · ${size(a.size)}` : '');
+
+      const body = document.getElementById('versions');
+      body.replaceChildren();
+      releases.forEach((r, i) => {
+        const tr = el('tr');
+        const v = el('td');
+        v.append(el('span', { className: 'tag' }, r.tag_name));
+        if (i === 0) v.append(el('span', { className: 'latest' }, 'latest'));
+        const links = el('td');
+        for (const s of SYSTEMS) {
+          const x = assetFor(r, s);
+          if (x) links.append(el('a', { href: x.browser_download_url }, s.label));
+        }
+        const sums = r.assets.find((x) => x.name === 'SHA256SUMS.txt');
+        if (sums) links.append(el('a', { href: sums.browser_download_url }, 'Checksums'));
+        tr.append(v, el('td', {}, day(r.published_at)), links);
+        body.append(tr);
+      });
+    })
+    .catch((e) => fail(`Couldn't load the versions (${e.message}).`));
+})();
+</script>
+</body>
+</html>
